@@ -155,6 +155,8 @@
   .privacy details { font-size: 13px; color: var(--cinza-medio); line-height: 1.55; }
   .privacy summary { cursor: pointer; font-weight: 600; color: var(--azul-royal); font-size: 13.5px; }
   .privacy details p { margin: 10px 0 0; }
+  .privacy .aviso { margin: 0; font-size: 13px; line-height: 1.55; color: var(--cinza-medio); }
+  .embed { margin: 0 0 22px; border-top: 1px solid #e4e9f1; padding-top: 8px; }
   .check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 13.5px; line-height: 1.5; color: var(--azul-royal); }
   .check input {
     appearance: none; -webkit-appearance: none; flex: 0 0 auto;
@@ -229,115 +231,24 @@
         <li><span class="n">3</span><span>Se fizer sentido, análise no ARK com os seus números</span></li>
       </ol>
 
-      <form id="form" novalidate>
-        <div class="field" id="f-nome">
-          <label class="q" for="nome">Nome completo <span class="req">*</span></label>
-          <input type="text" id="nome" name="nome" placeholder="Seu nome e sobrenome" autocomplete="name">
-          <span class="err-msg">Informe seu nome.</span>
-        </div>
+      <div class="embed">
+        <iframe data-jt-form="diagnostico-creditos" title="Diagnóstico de créditos tributários" style="width:100%;height:1150px;border:0;display:block" loading="eager"></iframe>
+      </div>
 
-        <div class="field" id="f-empresa">
-          <label class="q" for="empresa">Nome da empresa <span class="req">*</span></label>
-          <input type="text" id="empresa" name="empresa" placeholder="Razão social ou nome fantasia" autocomplete="organization">
-          <span class="err-msg">Informe o nome da empresa.</span>
-        </div>
-
-        <div class="row2">
-          <div class="field" id="f-email">
-            <label class="q" for="email">E-mail corporativo <span class="req">*</span></label>
-            <input type="email" id="email" name="email" placeholder="voce@empresa.com.br" autocomplete="email" inputmode="email">
-            <span class="err-msg">Informe um e-mail válido.</span>
-          </div>
-          <div class="field" id="f-tel">
-            <label class="q" for="whatsapp">WhatsApp com DDD <span class="req">*</span></label>
-            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(61) 90000-0000" autocomplete="tel" inputmode="tel">
-            <span class="err-msg">Informe um número válido com DDD.</span>
-          </div>
-        </div>
-
-        <div class="field" id="f-cargo">
-          <label class="q">Cargo ou posição na empresa <span class="req">*</span></label>
-          <div class="chips" role="radiogroup" aria-label="Cargo ou posição na empresa">
-            <label class="chip"><input type="radio" name="cargo" value="Sócio ou diretor"><span>Sócio ou diretor</span></label>
-            <label class="chip"><input type="radio" name="cargo" value="Diretor financeiro ou CFO"><span>Diretor financeiro ou CFO</span></label>
-            <label class="chip"><input type="radio" name="cargo" value="Controller ou gerente financeiro"><span>Controller ou gerente financeiro</span></label>
-            <label class="chip"><input type="radio" name="cargo" value="Gerente ou analista fiscal"><span>Gerente ou analista fiscal</span></label>
-            <label class="chip"><input type="radio" name="cargo" value="Contador de escritório contábil"><span>Contador de escritório contábil</span></label>
-            <label class="chip"><input type="radio" name="cargo" value="Outro"><span>Outro</span></label>
-          </div>
-          <span class="err-msg">Selecione uma opção.</span>
-        </div>
-
-        <div class="field" id="f-regime">
-          <label class="q">Regime tributário da empresa <span class="req">*</span></label>
-          <div class="chips four" role="radiogroup" aria-label="Regime tributário">
-            <label class="chip"><input type="radio" name="regime" value="Simples Nacional"><span>Simples Nacional</span></label>
-            <label class="chip"><input type="radio" name="regime" value="Lucro Presumido"><span>Lucro Presumido</span></label>
-            <label class="chip"><input type="radio" name="regime" value="Lucro Real"><span>Lucro Real</span></label>
-            <label class="chip"><input type="radio" name="regime" value="Outro"><span>Outro</span></label>
-          </div>
-          <span class="err-msg">Selecione o regime.</span>
-        </div>
-
-        <div class="field" id="f-uf">
-          <label class="q" for="uf">Estado da sede <span class="req">*</span></label>
-          <select id="uf" name="uf" required>
-            <option value="" disabled selected>Selecione o estado</option>
-            <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option>
-            <option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option>
-            <option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option>
-            <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
-            <option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option>
-            <option>SE</option><option>TO</option>
-          </select>
-          <span class="hint">A posição sobre o ICMS muda de estado para estado.</span>
-          <span class="err-msg">Selecione o estado.</span>
-        </div>
-
-        <div class="field" id="f-coment">
-          <label class="q" for="comentarios">Comentários ou dúvidas tributárias <span class="opt">(opcional)</span></label>
-          <textarea id="comentarios" name="comentarios" placeholder="Conte o que a sua empresa quer entender"></textarea>
-        </div>
-
-        <div class="privacy">
-          <details>
-            <summary>Aviso de privacidade</summary>
-            <p>Os dados informados serão tratados pela JORNADA TAX LTDA (CNPJ 59.278.367/0001-14), com sede em Brasília/DF, para contato sobre a análise solicitada e apresentação de soluções relacionadas, com base no seu consentimento e em procedimentos preliminares a uma possível contratação feitos a seu pedido (LGPD, art. 7º, incisos I e V).</p>
-            <p>Para realizar a análise, os dados poderão ser compartilhados com empresas do Vocare Group, do qual a Jornada Tax faz parte, em especial a Vocare Tech, responsável pela plataforma ARK. Os dados não são vendidos nem repassados a terceiros fora do grupo.</p>
-            <p>Este formulário não solicita acesso a informações fiscais da empresa. Se a análise aprofundada exigir esse acesso, ele dependerá de autorização expressa, separada e revogável, pedida apenas em etapa posterior, com finalidade e escopo descritos por escrito.</p>
-            <p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou revogar este consentimento, a qualquer momento, pelo e-mail info@jornadatax.com.</p>
-          </details>
-
-          <div class="field" id="f-consent">
-            <label class="check">
-              <input type="checkbox" id="consent" name="consent">
-              <span>Li o aviso de privacidade e autorizo a Jornada Tax e as empresas do Vocare Group a entrar em contato por WhatsApp, e-mail e telefone sobre a análise solicitada. <span style="color:var(--azul-medio)">*</span></span>
-            </label>
-            <span class="err-msg">Precisamos da sua autorização para entrar em contato.</span>
-          </div>
-
-          <label class="check">
-            <input type="checkbox" id="news" name="news">
-            <span>Quero receber conteúdos e novidades da Jornada Tax sobre a Reforma Tributária.</span>
-          </label>
-        </div>
-
+      <div class="privacy">
+        <p class="aviso">Ao enviar, você autoriza a Jornada Tax e as empresas do Vocare Group a entrar em contato por WhatsApp, e-mail e telefone sobre o diagnóstico solicitado.</p>
+        <details>
+          <summary>Aviso de privacidade</summary>
+          <p>Os dados informados serão tratados pela JORNADA TAX LTDA (CNPJ 59.278.367/0001-14), com sede em Brasília/DF, para contato sobre o diagnóstico solicitado e apresentação de soluções relacionadas, com base em procedimentos preliminares a uma possível contratação feitos a seu pedido (LGPD, art. 7º, inciso V).</p>
+          <p>Para realizar o diagnóstico, os dados poderão ser compartilhados com empresas do Vocare Group, do qual a Jornada Tax faz parte, em especial a Vocare Tax, responsável pela gestão de ativos tributários, e a Vocare Tech, responsável pela plataforma ARK. Os dados não são vendidos nem repassados a terceiros fora do grupo.</p>
+          <p>Este formulário não solicita acesso a informações fiscais da empresa. Se o diagnóstico aprofundado exigir esse acesso, ele dependerá de autorização expressa, separada e revogável, pedida apenas em etapa posterior, com finalidade e escopo descritos por escrito.</p>
+          <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo e-mail info@jornadatax.com.</p>
+        </details>
         <p class="safe">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4875B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           Este formulário não pede senha, certificado digital nem acesso a sistemas fiscais.
         </p>
-
-        <button type="submit" class="submit" id="btn">Quero minha análise gratuita</button>
-      </form>
-    </div>
-
-    <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#4875B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
       </div>
-      <h2>Pedido recebido</h2>
-      <p>Obrigado. Um especialista da Jornada Tax vai falar com você por WhatsApp ou e-mail para agendar a conversa.</p>
-      <dl class="recap" id="recap"></dl>
     </div>
   </div>
 
@@ -346,122 +257,73 @@
 
 <script>
   (function () {
-    // ── Ligação com o Google Forms (banco das respostas) ────────────────
-    // As respostas caem no Google Form "Análise tributária gratuita (ARK)"
-    // e na planilha vinculada a ele. Para trocar um campo: crie no Forms e
-    // atualize o entry correspondente aqui.
-    var GOOGLE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd9FkqhEo5ydOUogFCgos6_gwABdD-JThtP69HKGB19oPbsLA/formResponse';
-    var ENTRY = {
-      nome:        'entry.637992453',
-      empresa:     'entry.163058110',
-      email:       'entry.649373363',
-      whatsapp:    'entry.854139622',
-      cargo:       'entry.286488834',
-      regime:      'entry.620377327',
-      uf:          'entry.1383041656',
-      comentarios: 'entry.1304128933',
-      consent:     'entry.1484908707',
-      news:        'entry.1588215439',
-      origem:      'entry.1988708014'
-    };
-    // ─────────────────────────────────────────────────────────────────────
-
-    var form = document.getElementById('form');
     var card = document.getElementById('card');
-    var tel  = document.getElementById('whatsapp');
-    var btn  = document.getElementById('btn');
 
-    // Origem do lead: parâmetros UTM do link (ex.: ?utm_source=linkedin&utm_content=post-icms)
-    function origem() {
-      var p = new URLSearchParams(location.search);
-      var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-      var parts = keys.filter(function (k) { return p.get(k); })
-                      .map(function (k) { return k.replace('utm_', '') + '=' + p.get(k); });
-      return parts.length ? parts.join(' | ') : 'direto';
+    // Variação por campanha: o link com ?utm_campaign=<chave> troca o topo da página.
+    // O formulário é o mesmo em todas as campanhas.
+    var CAMPANHAS = {
+      // E-mail do PUC para a base (dez/2026)
+      'puc-creditos': {
+        titulo:  'Diagnóstico de créditos de PIS e Cofins · Jornada Tax',
+        eyebrow: 'Créditos de PIS e Cofins · ARK',
+        h1:      'Solicite seu diagnóstico de créditos gratuito',
+        lead:    'Veja quanto saldo de PIS e Cofins a sua empresa pode levar para a CBS em 2027, a partir da EFD-Contribuições de dezembro de 2026.',
+        passo3:  'Se fizer sentido, diagnóstico no ARK com os seus números'
+      }
+    };
+    var campanha = CAMPANHAS[new URLSearchParams(location.search).get('utm_campaign')];
+    if (campanha) {
+      document.title = campanha.titulo;
+      card.querySelector('.eyebrow').textContent = campanha.eyebrow;
+      card.querySelector('h1').textContent = campanha.h1;
+      card.querySelector('.lead').textContent = campanha.lead;
+      card.querySelector('.steps li:nth-child(3) span:last-child').textContent = campanha.passo3;
     }
 
-    // Máscara de telefone BR: (61) 90000-0000
-    tel.addEventListener('input', function () {
-      var d = tel.value.replace(/\D/g, '').slice(0, 11);
-      var out = '';
-      if (d.length > 0) out = '(' + d.slice(0, 2);
-      if (d.length >= 2) out += ') ';
-      if (d.length > 2) {
-        var rest = d.slice(2);
-        if (d.length <= 10) { out += rest.slice(0, 4); if (rest.length > 4) out += '-' + rest.slice(4, 8); }
-        else { out += rest.slice(0, 5); if (rest.length > 5) out += '-' + rest.slice(5, 9); }
-      }
-      tel.value = out;
+    // Formulário do Workspace (CRM da Jornada): cada resposta entra no pipeline GAT,
+    // com a etiqueta gat-diagnostico-creditos na Talk e o segmento "[Leads] - Geral" no Mautic.
+    // Perguntas, botão e mensagem final: Workspace > Formulários > "Diagnóstico de créditos tributários".
+    // As UTMs do link desta página seguem para o formulário.
+    var ORIGEM = 'https://form.jornadatax.com.br';
+    var FORM = 'diagnostico-creditos';
+    var f = document.querySelector('iframe[data-jt-form="' + FORM + '"]');
+    if (!f || f.getAttribute('src')) return;
+    var aqui = new URL(window.location.href);
+    var alvo = new URL(ORIGEM + '/e/' + FORM);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      var v = aqui.searchParams.get(k);
+      if (v) alvo.searchParams.set(k, v.slice(0, 200));
     });
-
-    function digits(s) { return (s || '').replace(/\D/g, ''); }
-    function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
-    function checked(name) {
-      var el = form.querySelector('input[name="' + name + '"]:checked');
-      return el ? el.value : '';
+    ['gclid', 'fbclid', 'li_fat_id'].forEach(function (k) {
+      var v = aqui.searchParams.get(k);
+      if (v) alvo.searchParams.set(k, v.slice(0, 512));
+    });
+    var vendedor = (aqui.searchParams.get('v') || '').trim();
+    if (vendedor) alvo.searchParams.set('v', vendedor.slice(0, 6));
+    if (document.referrer) {
+      try {
+        var r = new URL(document.referrer);
+        alvo.searchParams.set('referencia', (r.origin + r.pathname).slice(0, 2048));
+      } catch (e) {}
     }
-    function setInvalid(id, bad) { document.getElementById(id).classList.toggle('invalid', bad); }
+    alvo.searchParams.set('pagina', aqui.origin + aqui.pathname);
+    f.setAttribute('src', alvo.toString());
 
-    form.addEventListener('input', function (e) { var f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
-    form.addEventListener('change', function (e) { var f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var data = {
-        nome:        document.getElementById('nome').value.trim(),
-        empresa:     document.getElementById('empresa').value.trim(),
-        email:       document.getElementById('email').value.trim(),
-        whatsapp:    tel.value.trim(),
-        cargo:       checked('cargo'),
-        regime:      checked('regime'),
-        uf:          document.getElementById('uf').value,
-        comentarios: document.getElementById('comentarios').value.trim(),
-        consent:     document.getElementById('consent').checked ? 'Sim' : '',
-        news:        document.getElementById('news').checked ? 'Sim' : 'Não',
-        origem:      origem()
-      };
-
-      var bad = false;
-      if (!data.nome)                     { setInvalid('f-nome', true); bad = true; }
-      if (!data.empresa)                  { setInvalid('f-empresa', true); bad = true; }
-      if (!validEmail(data.email))        { setInvalid('f-email', true); bad = true; }
-      if (digits(data.whatsapp).length < 10) { setInvalid('f-tel', true); bad = true; }
-      if (!data.cargo)                    { setInvalid('f-cargo', true); bad = true; }
-      if (!data.regime)                   { setInvalid('f-regime', true); bad = true; }
-      if (!data.uf)                       { setInvalid('f-uf', true); bad = true; }
-      if (!data.consent)                  { setInvalid('f-consent', true); bad = true; }
-
-      if (bad) {
-        var first = form.querySelector('.invalid input, .invalid select, .invalid');
-        if (first && first.focus) first.focus();
-        if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
+    window.addEventListener('message', function (e) {
+      if (e.origin !== ORIGEM || e.source !== f.contentWindow) return;
+      var d = e.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.tipo === 'jornada:altura') {
+        var h = d.altura;
+        if (typeof h === 'number' && h >= 200 && h <= 5000) f.style.height = Math.ceil(h) + 'px';
+      } else if (d.tipo === 'jornada:enviado') {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (d.tipo === 'jornada:ir' && typeof d.url === 'string') {
+        try {
+          var u = new URL(d.url);
+          if (u.protocol === 'https:') window.location.assign(u.href);
+        } catch (x) {}
       }
-
-      btn.disabled = true;
-      btn.textContent = 'Enviando...';
-
-      // Envio "cego" (no-cors): o Google não devolve confirmação legível,
-      // por isso a tela de sucesso aparece logo em seguida.
-      var fd = new FormData();
-      Object.keys(ENTRY).forEach(function (k) { fd.append(ENTRY[k], data[k]); });
-      fetch(GOOGLE_FORM, { method: 'POST', mode: 'no-cors', body: fd })
-        .catch(function () {})
-        .then(function () {
-          var recap = document.getElementById('recap');
-          recap.innerHTML = '';
-          [['Nome', data.nome], ['Empresa', data.empresa], ['E-mail', data.email],
-           ['WhatsApp', data.whatsapp], ['Regime', data.regime], ['Estado', data.uf]]
-            .forEach(function (row) {
-              var d = document.createElement('div');
-              var dt = document.createElement('dt'); dt.textContent = row[0];
-              var dd = document.createElement('dd'); dd.textContent = row[1];
-              d.appendChild(dt); d.appendChild(dd); recap.appendChild(d);
-            });
-          card.classList.add('done');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          document.getElementById('success').focus();
-        });
     });
   })();
 </script>
